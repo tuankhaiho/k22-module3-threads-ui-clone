@@ -21,7 +21,11 @@ export default function Login() {
     const navigate = useNavigate();
     const fetchUser = useAuthStore((state) => state.fetchUser);
 
-    const isVerified = Boolean(location.state?.verified);
+    const successMessage =
+        location.state?.message ||
+        (location.state?.verified
+            ? "Đã xác minh tài khoản thành công. Vui lòng đăng nhập."
+            : "");
     const [serverError, setServerError] = useState("");
 
     const {
@@ -90,17 +94,13 @@ export default function Login() {
         <div className="w-full">
             <h1 className="text-base font-bold text-center mb-4">Đăng nhập</h1>
 
-            {/* Thông báo xác minh email thành công (từ VerifyEmail) */}
-            {isVerified && (
+            {successMessage && (
                 <Alert className="mb-4 border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                     <CheckCircle2 className="size-4" />
-                    <AlertDescription>
-                        Đã xác minh tài khoản thành công. Vui lòng đăng nhập.
-                    </AlertDescription>
+                    <AlertDescription>{successMessage}</AlertDescription>
                 </Alert>
             )}
 
-            {/* Lỗi từ API */}
             {serverError && (
                 <Alert variant="destructive" className="mb-4">
                     <AlertCircle className="size-4" />
@@ -141,7 +141,6 @@ export default function Login() {
                     )}
                 </div>
 
-                {/* Link Quên mật khẩu? dưới input mật khẩu */}
                 <div className="flex justify-center pt-1 pb-1">
                     <Link
                         to="/forgot-password"

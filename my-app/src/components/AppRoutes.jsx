@@ -8,6 +8,8 @@ import Search from "@/pages/Search";
 import Activity from "@/pages/Activity";
 import Profile from "@/pages/Profile";
 import VerifyEmail from "@/pages/Auth/VerifyEmail";
+import ForgotPassword from "@/pages/Auth/ForgotPassword";
+import ResetPassword from "@/pages/Auth/ResetPassword";
 
 export default function AppRoutes() {
     return (
@@ -23,6 +25,8 @@ export default function AppRoutes() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/verify-email" element={<VerifyEmail />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
             </Route>
         </Routes>
     );

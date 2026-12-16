@@ -136,4 +136,30 @@ export const getUserInfoApi = async () => {
     const res = await api.get("/api/auth/user");
     return res.data;
 };
+
+export const forgotPasswordApi = async (email) => {
+    const res = await api.post(
+        "/api/auth/forgot-password",
+        { email },
+        {
+            headers: {
+                "x-origin": window.location.origin,
+            },
+        },
+    );
+    return res.data;
+};
+
+export const validateResetTokenApi = async (token) => {
+    const res = await api.get("/api/auth/reset-password/validate", {
+        params: { token },
+    });
+    return res.data;
+};
+
+export const resetPasswordApi = async (payload) => {
+    const res = await api.post("/api/auth/reset-password", payload);
+    return res.data;
+};
+
 export default api;
