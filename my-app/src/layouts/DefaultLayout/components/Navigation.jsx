@@ -117,9 +117,15 @@ const navigationItems = [
   },
 ];
 
-export default function Navigation() {
+export default function Navigation({ horizontal = false }) {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul
+      className={
+        horizontal
+          ? "flex flex-row items-center justify-around w-full"
+          : "flex flex-col gap-3"
+      }
+    >
       {navigationItems.map((item, index) => (
         <li key={index}>
           <NavigationItem path={item.path}>{item.icon}</NavigationItem>

@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const BASE_URL = "https://threads.f8team.dev";
+
 const api = axios.create({
-    baseURL: "https://threads.f8team.dev",
+    baseURL: BASE_URL,
     headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
